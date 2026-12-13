@@ -1,0 +1,264 @@
+-- --------------------------------------------------------
+-- 
+-- Структура таблицы `xstatus` 
+-- 
+
+CREATE TABLE `xstatus` (
+  `id` int(11) NOT NULL,
+  `number` int(11) NOT NULL,
+  `text` text(300) default NULL,
+  `type` int(11) NOT NULL,
+  PRIMARY KEY  (`id`)
+);
+
+
+CREATE TABLE `info` (
+  `id` bigint(20) NOT NULL auto_increment,
+  `time` timestamp NOT NULL default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
+  `user_id` int(11) default NULL,
+  `user_sn` varchar(50) default NULL,
+  `type` varchar(10) default NULL,
+  `user_id2` int(11) default NULL,
+  `user_sn2` varchar(50) default NULL,
+  `msg` text,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+
+
+ALTER TABLE `users` ADD `lastclosed` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00',
+ADD `SP` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00',
+ADD `ball` INT( 11 ) NULL ,
+ADD `viev` INT( 11 ) NULL ,
+ADD `odegd` varchar(255) NOT NULL ,
+ADD `giv` varchar(255) NOT NULL ,
+ADD `auto` varchar(255) NOT NULL ,
+ADD `dom` varchar(255) NOT NULL,
+ADD `clansman` INT( 11 ) NULL,
+ADD `clangroup` varchar(255) NULL,
+ADD `ohran` INT(11) NULL,
+ADD `banks` INT(11) default NULL,
+ADD `orujie` int(7) NOT NULL default '0',
+ADD `lastMod` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00',
+ADD `data` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00',
+ADD `bar` varchar(255) NOT NULL,
+ADD `alcohol` INT(11) default NULL,
+
+ADD `hp` INT(11) default NULL,
+ADD `hp_` varchar(255) NOT NULL,
+ADD `bronya` INT(11) default NULL,
+ADD `bronya_` varchar(255) NOT NULL,
+
+
+ADD `game` int(11) default NULL,
+ADD `score` int(11) default NULL,
+ADD `bomba` int(11) default NULL,
+ADD `holodnoe` int(11) default NULL;
+ALTER TABLE `users`
+ADD `pushka` varchar(255) NOT NULL,
+ADD `hold_org` varchar(255) NOT NULL;
+
+ALTER TABLE `users`
+ADD `sms` INT(255) NOT NULL,
+ADD `sms_t` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00';
+
+
+CREATE TABLE IF NOT EXISTS `victorina` (
+  `id` int(11) NOT NULL,
+  `question` varchar(255) NOT NULL,
+  `answer` varchar(255) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=cp1251;
+
+-- 
+-- Структура таблицы `frends` 
+-- 
+
+  CREATE TABLE `frends` (
+ `id` int(11) NOT NULL,
+ `user_id` int(11) NOT NULL,
+ `frend_id` int(11) NOT NULL,
+ `type` varchar(255) NOT NULL,
+ PRIMARY KEY  (`id`)
+ ) ;
+
+-- 
+-- Структура таблицы `gift` 
+-- 
+
+  CREATE TABLE `gift` (
+ `id` int(11) NOT NULL,
+ `gift` varchar(255) NOT NULL,
+ `price` int(11) NOT NULL,
+ PRIMARY KEY  (`id`)
+ ) ;
+
+-- 
+-- Структура таблицы `gift_user` 
+-- 
+
+  CREATE TABLE `gift_user` (
+ `id` int(11) NOT NULL,
+ `user_id` int(11) NOT NULL,
+ `user_id2` int(11) NOT NULL,
+ `gift` varchar(255) NOT NULL,
+ `text` text(200) NOT NULL,
+ `time` TIMESTAMP NOT NULL DEFAULT '0000-00-00 00:00:00',
+ PRIMARY KEY  (`id`)
+ ) ;
+
+
+-- 
+-- Структура таблицы `clans` 
+-- 
+
+  CREATE TABLE `clans` (
+ `id` int(11) NOT NULL,
+ `leader_clan` int(11) NOT NULL,
+ `room_clan` int(11) NOT NULL,
+ `name_clan` varchar(255) NOT NULL,
+ `ball_clan` int(11) NOT NULL,
+ `info_clan` varchar(255) NOT NULL,
+ PRIMARY KEY  (`id`)
+ ) ;
+ 
+ -- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `thing` 
+-- 
+
+  CREATE TABLE `thing` (
+ `id` int(11) NOT NULL,
+ `user_id` int(11) NOT NULL,
+ `thing` varchar(255) NOT NULL,
+ PRIMARY KEY  (`id`)
+ ) ;
+
+  CREATE TABLE `demand` (
+ `id` int(11) NOT NULL,
+ `user_id` int(11) NOT NULL,
+ `frend_id` int(11) NOT NULL,
+ `type` varchar(255) NOT NULL,
+ PRIMARY KEY  (`id`)
+ ) ;
+ 
+ 
+ 
+ 
+ 
+ 
+ --
+-- Структура таблицы `game`
+--
+
+CREATE TABLE IF NOT EXISTS `game` (
+  `id` int(11) NOT NULL,
+  `card` varchar(255) NOT NULL,
+  `id_card` int(11) NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+--
+-- Дамп данных таблицы `game`
+--
+
+INSERT INTO `game` (`id`, `card`, `id_card`) VALUES
+(1, '2 ', 2),
+(2, '2 ', 2),
+(3, '2 ', 2),
+(4, '2 ', 2),
+(5, '3 ', 3),
+(6, '3 ', 3),
+(7, '3 ', 3),
+(8, '3 ', 3),
+(9, '4 ', 4),
+(10, '4 ', 4),
+(11, '4 ', 4),
+(12, '4 ', 4),
+(13, '5 ', 5),
+(14, '5 ', 5),
+(15, '5 ', 5),
+(16, '5 ', 5),
+(17, '6 ', 6),
+(18, '6 ', 6),
+(19, '6 ', 6),
+(20, '6 ', 6),
+(21, '7 ', 7),
+(22, '7 ', 7),
+(23, '7 ', 7),
+(24, '7 ', 7),
+(25, '8 ', 8),
+(26, '8 ', 8),
+(27, '8 ', 8),
+(28, '8 ', 8),
+(29, '9 ', 9),
+(30, '9 ', 9),
+(31, '9 ', 9),
+(32, '9 ', 9),
+(33, '10 ', 10),
+(34, '10 ', 10),
+(35, '10 ', 10),
+(36, '10 ', 10),
+(37, '', 10),
+(38, '', 10),
+(39, '', 10),
+(40, '', 10),
+(41, '', 10),
+(42, '', 10),
+(43, '', 10),
+(44, '', 10),
+(45, '', 10),
+(46, '', 10),
+(47, '', 10),
+(48, '', 10),
+(49, '', 11),
+(50, '', 11),
+(51, '', 11),
+(52, '', 11);
+
+
+
+
+-- 
+-- Структура таблицы `pravasms`
+-- 
+CREATE TABLE `pravasms` (
+  `id` int(11) NOT NULL auto_increment,
+  `txt` char(30) NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=cp1251 AUTO_INCREMENT=1251 ;
+
+-- 
+-- Дамп данных таблицы `pravasms`
+-- 
+INSERT INTO `pravasms` VALUES (1, '123456');
+INSERT INTO `pravasms` VALUES (2, 'qwerty');
+
+-- 
+-- Структура таблицы `ball_sms`
+-- 
+CREATE TABLE `ball_sms` (
+  `id` int(11) NOT NULL auto_increment,
+  `txt` char(30) NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=cp1251 AUTO_INCREMENT=1251 ;
+
+-- 
+-- Дамп данных таблицы `ball_sms`
+-- 
+INSERT INTO `ball_sms` VALUES (1, '123456');
+INSERT INTO `ball_sms` VALUES (2, 'qwerty');
+
+--
+-- Структура таблицы `smsvip`
+-- 
+CREATE TABLE `smsvip` (
+  `id` int(11) NOT NULL auto_increment,
+  `txt` char(30) NOT NULL,
+  PRIMARY KEY  (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=cp1251 AUTO_INCREMENT=1251 ;
+
+-- 
+-- Дамп данных таблицы `smsvip`
+-- 
+INSERT INTO `smsvip` VALUES (1, '123456');
+INSERT INTO `smsvip` VALUES (2, 'qwerty');
