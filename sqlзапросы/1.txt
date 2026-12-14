@@ -1,0 +1,172 @@
+-- phpMyAdmin SQL Dump
+-- version 2.6.1
+-- http://www.phpmyadmin.net
+-- 
+-- Хост: localhost
+-- Время создания: Сен 16 2008 г., 22:31
+-- Версия сервера: 5.0.18
+-- Версия PHP: 5.1.6
+-- 
+-- БД: `testdb`
+-- 
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `USERS`
+-- 
+
+create table `users` (
+  `id` int(11) not null,
+  `sn` varchar(20) default null,
+  `nick` varchar(255) default null,
+  `localnick` varchar(255) default null,
+  `fname` varchar(255) default null,
+  `lname` varchar(255) default null,
+  `email` varchar(255) default null,
+  `city` varchar(255) default null,
+  `homepage` varchar(255) default null,
+  `gender` int(11) default null,
+  `birthyear` int(11) default null,
+  `birthmonth` int(11) default null,
+  `birthday` int(11) default null,
+  `age` int(11) default null,
+  `country` int(11) default null,
+  `language` int(11) default null,
+  `state` int(11) default null,
+  `basesn` varchar(20) default null,
+  `createtime` timestamp not null default current_timestamp on update current_timestamp,
+  `room` int(11) default null,
+  `lastkick` timestamp not null default '0000-00-00 00:00:00',
+  primary key  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `ads`
+-- 
+
+CREATE TABLE `ads` (
+  `id` int(11) NOT NULL auto_increment,
+  `txt` text NOT NULL,
+  `enable` int(1) NOT NULL default '1',
+  `note` text,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `ads_log`
+-- 
+
+CREATE TABLE `ads_log` (
+  `ads_id` int(11) NOT NULL,
+  `time` timestamp NOT NULL default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
+  `uin` varchar(20) NOT NULL
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `aneks`
+-- 
+
+CREATE TABLE `aneks` (
+  `id` int(11) NOT NULL,
+  `text` text NOT NULL,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `aneks_tmp`
+-- 
+
+CREATE TABLE `aneks_tmp` (
+  `id` int(11) NOT NULL auto_increment,
+  `text` text,
+  `uin` varchar(20) default NULL,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `events`
+-- 
+
+CREATE TABLE `events` (
+  `id` bigint(20) NOT NULL auto_increment,
+  `time` timestamp NOT NULL default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
+  `user_id` int(11) default NULL,
+  `user_sn` varchar(50) default NULL,
+  `type` varchar(10) default NULL,
+  `user_id2` int(11) default NULL,
+  `user_sn2` varchar(50) default NULL,
+  `msg` text,
+  PRIMARY KEY  (`id`)
+) ;
+
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `log`
+-- 
+
+CREATE TABLE `log` (
+  `id` bigint(20) NOT NULL auto_increment,
+  `time` timestamp NOT NULL default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
+  `user_id` int(11) default NULL,
+  `user_sn` varchar(50) default NULL,
+  `type` varchar(10) default NULL,
+  `msg` text,
+  `room` int(11) NOT NULL,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `sms_log`
+-- 
+
+CREATE TABLE `sms_log` (
+  `id` int(11) NOT NULL auto_increment,
+  `num` varchar(10) default NULL,
+  `operator` varchar(20) default NULL,
+  `user_id` varchar(20) default NULL,
+  `cost` float NOT NULL default '0',
+  `msg` varchar(170) default NULL,
+  PRIMARY KEY  (`id`)
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `user_props`
+-- 
+
+CREATE TABLE `user_props` (
+  `user_id` int(11) NOT NULL,
+  `name` varchar(50) default NULL,
+  `val` varchar(50) default NULL
+);
+
+-- --------------------------------------------------------
+
+-- 
+-- Структура таблицы `rooms`
+-- 
+
+CREATE TABLE `rooms` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `topic` varchar(255) NOT NULL,
+  `pass` varchar(20) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  PRIMARY KEY  (`id`)
+);

@@ -1,0 +1,26 @@
+
+/**
+* Данный скрипт запускается при старте бота. Здесь можно указать команды подключения или
+* инициализации внешних программных средств - баз данных, програмных оболочек и т.п.
+**/
+
+/**
+* При вызове скрипта определены следующие переменные:
+* AbstractServer srv
+*/
+
+
+import ru.jimbot.modules.AbstractServer;
+import ru.jimbot.util.*;
+import ru.jimbot.modules.chat.*;
+import ru.jimbot.modules.*;
+
+Log.info("Запуск бота...");
+out="Ok";
+
+((ChatCommandProc)srv.cmd).addCommand("!рег", new Cmd("!выход","$c $c",24));
+
+((ChatCommandProc)srv.cmd).addCommand("!обот", new Cmd("!обот","",1)); 
+((ChatCommandProc)srv.cmd).addCommand("!оботе", new Cmd("!оботе","",1));
+((ChatCommandProc)srv.cmd).addCommand("!about", new Cmd("!about","",1));
+((ChatCommandProc)srv.cmd).addCommand("!инфобот", new Cmd("!инфобот","",1));

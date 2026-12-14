@@ -1,0 +1,12 @@
+// Скрипт обработки HTTP-запроса к боту
+// В качесстве параметра передается переменная HttpConnection con
+
+import ru.jimbot.modules.http.HttpConnection;
+
+try{
+    con.print("It's Work!");
+} catch (Exception e){
+    e.printStackTrace();
+}
+
+

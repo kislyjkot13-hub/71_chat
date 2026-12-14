@@ -1,0 +1,203 @@
+//Заменяем схожие английские буквы на русские
+msg = msg.replace("T","Т");
+msg = msg.replace("A","А");
+msg = msg.replace("E","Е");
+msg = msg.replace("O","О");
+msg = msg.replace("P","Р");
+msg = msg.replace("H","Н");
+msg = msg.replace("K","К");
+msg = msg.replace("X","Х");
+msg = msg.replace("C","С");
+msg = msg.replace("B","В");
+msg = msg.replace("M","М");
+msg = msg.replace("e","е");
+msg = msg.replace("o","о");
+msg = msg.replace("p","р");
+msg = msg.replace("a","а");
+msg = msg.replace("x","х");
+msg = msg.replace("c","с");
+/**
+ * Данный скрипт предназначен для обработки сообщений перед их передачей парсеру команд.
+ * Благодаря этому возможна корректировка текста сообщения.
+ * 
+ * Определены следующие переменные:
+ * String msg - Текст сообщения. Если сообщение нужно вообще удалить - сделайте msg="";
+ * AbstractServer srv - если возникнет необходимость предпринять дополнительные действия/
+ */
+
+//Пример замены слова в сообщении
+
+
+//А это сообщение будет удалено
+if(msg.indexOf("вася казел")>=0) msg="";
+
+//восстанавливаем смайлы заменой схожих русских букв на английские
+msg = msg.replace("О:-)","O:-)");
+msg = msg.replace("О=)","O=)");
+msg = msg.replace(":-Р",":-P");
+msg = msg.replace("=-О","=-O");
+msg = msg.replace(":-Х",":-X");
+msg = msg.replace(":-х",":-x");
+msg = msg.replace(">:о",">:o");
+msg = msg.replace("*JОКINGLY*","*JOKINGLY*");
+msg = msg.replace("*КISSЕD*","*KISSED*");
+msg = msg.replace("*ТIRЕD*","*TIRED*");
+msg = msg.replace("*SТОР*","*STOP*");
+msg = msg.replace("*КISSING*","*KISSING*");
+msg = msg.replace("*ТНUМВS UР*","*THUMBS UP*");
+msg = msg.replace("*DRINК*","*DRINK*");
+msg = msg.replace("*IN LОVЕ*","*IN LOVE*");
+msg = msg.replace("*НЕLР*","*HELP*");
+msg = msg.replace("*ОК*","*OK*");
+msg = msg.replace("*WАSSUР*","*WASSUP*");
+msg = msg.replace("*SUР*","*SUP*");
+msg = msg.replace("*SОRRY*","*SORRY*");
+msg = msg.replace("*ВRАVО*","*BRAVO*");
+msg = msg.replace("*RОFL*","*ROFL*");
+msg = msg.replace("*LОL*","*LOL*");
+msg = msg.replace("*РАRDОN*","*PARDON*");
+msg = msg.replace("*NО*","*NO*");
+msg = msg.replace("*СRАZY*","*CRAZY*");
+msg = msg.replace("*DОNТ_КNОW*","*DONT_KNOW*");
+msg = msg.replace("*UNКNОWN*","*UNKNOWN*");
+msg = msg.replace("*DАNСЕ*","*DANCE*");
+msg = msg.replace("*YАНОО*","*YAHOO*");
+msg = msg.replace("*YАНОО!*","*YAHOO!*");
+msg = msg.replace("*НI*","*HI*");
+msg = msg.replace("*РRЕVЕD*","*PREVED*");
+msg = msg.replace("*РRIVЕТ*","*PRIVET*");
+msg = msg.replace("*НЕLLО*","*HELLO*");
+msg = msg.replace("*ВYЕ*","*BYE*");
+msg = msg.replace("*YЕS*","*YES*");
+msg = msg.replace("*АСUТЕ*","*ACUTE*");
+msg = msg.replace("*WАLL*","*WALL*");
+msg = msg.replace("*DАSН*","*DASH*");
+msg = msg.replace("*WRIТЕ*","*WRITE*");
+msg = msg.replace("*МАIL*","*MAIL*");
+msg = msg.replace("*SСRАТСН*","*SCRATCH*");
+msg = msg.replace("*SIGН*","*SIGH*");
+msg = msg.replace("*IN_LОVЕ*","*IN_LOVE*");
+msg = msg.replace("*ТНUМВS_UР*","*THUMBS_UP*");
+msg = msg.replace("*SАRСАSТIС*","*SARCASTIC*");
+msg = msg.replace("*SЕХ*","*SEX*");
+msg = msg.replace("*ВОТАN*","*BOTAN*");
+msg = msg.replace("*SСАRЕ*","*SCARE*");
+msg = msg.replace("*GАМЕR*","*GAMER*");
+msg = msg.replace("*SРIТЕFUL*","*SPITEFUL*");
+msg = msg.replace("*RЕАD*","*READ*");
+msg = msg.replace("*FIGА*","*FIGA*");
+msg = msg.replace("*ТОSТ*","*TOST*");
+msg = msg.replace("*СОLD*","*COLD*");
+msg = msg.replace("*НЕАТ*","*HEAT*");
+msg = msg.replace("*ВЕАСН*","*BEACH*");
+msg = msg.replace("*SМОКЕ*","*SMOKE*");
+msg = msg.replace("*VАVА*","*VAVA*");
+msg = msg.replace("*КU-КU*","*KU-KU*");
+msg = msg.replace("*LАZY*","*LAZY*");
+msg = msg.replace("*СЕNSОRЕD*","*CENSORED*");
+msg = msg.replace("*FRIЕND*","*FRIEND*");
+msg = msg.replace("*SТRОNG*","*STRONG*");
+msg = msg.replace("*ВВ*","*BB*");
+msg = msg.replace("*SЕАRСН*","*SEARCH*");
+msg = msg.replace("*РUNISН*","*PUNISH*");
+msg = msg.replace("*YЕЕЕS!*","*YEEES!*");
+msg = msg.replace("*ТЕАSЕ*","*TEASE*");
+msg = msg.replace("*КING*","*KING*");
+msg = msg.replace("*ТНIS*","*THIS*");
+msg = msg.replace("*ВАYАN*","*BAYAN*");
+msg = msg.replace("*RUSSIАN*","*RUSSIAN*");
+msg = msg.replace("*ВОАSТ*","*BOAST*");
+msg = msg.replace("*DОNТ КNОW*","*DONT KNOW*");
+msg = msg.replace("*ТНАNК*","*THANK*");
+msg = msg.replace("*SLОW*","*SLOW*");
+msg = msg.replace("*GIVЕ_НЕАRТ*","*GIVE_HEART*");
+msg = msg.replace("*GIRL_НISТЕRIСS*","*GIRL_HISTERICS*");
+msg = msg.replace("*GIRL_DRINК*","*GIRL_DRINK*");
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+//Перевод в нижний регистр
+String anticaps = msg.toLowerCase();
+//Анти разделители преобразует цифру к примеру д.в.а к слову два
+String[] antirazd= {",",".",";",":","*","(",")","!","@","#","%","|","'","_","-","~","=","+","?"," "};
+//набор слов который искать нужно
+String[] antiuin = {"надцат","сорок","сто","ста","сот","двест","десять","ноль","один","два","две","три","четыр","пят","шест","сем","восем","девят","заходи","приходи","приглаша","все","пиши","стучи","добав","уин","юин","uin","номер","чат","сhаt","снат","аськ","ася","асе","асю","iсq","0","1","2","3","4","5","6","7","8","9"};
+//Запрещенные слова и фразы
+//фразы сюда вносим без пробелов и знаков препинания
+String[] antiuin1 = {"отправьэто","отправьтеэто","отправьвсем","отправьтевсем","разошлиэто","разошлитеэто","разошливсем","разошлитевсем","еслинеразошлешь","еслинеразошлёшь","еслинеразошлете","еслинеразошлёте"};
+int a=0;
+for(int i=0;i<antirazd.length;i++){
+   anticaps =anticaps.replace(antirazd[i],"");
+}
+//Проверка сообщения на наличие элементов из массива antiuin1
+//если таковые имеются то сообщение заменяется
+int a=0;
+for(int i=0;i<antiuin1.length;i++){
+   if(anticaps.indexOf(antiuin1[i])>=0) { msg = "[Сообщение удалено антиспамом]";}
+}
+//Проверка сколько разных элементов из массива antiuin имеется в сообщении
+//если их больше 4 то сообщение заменяется
+for(int i=0;i<antiuin.length;i++){
+   if(anticaps.indexOf(antiuin[i])>=0) a++;
+   if(a>4){ msg = "[Сообщение удалено антирекламой]";i=antiuin.length;}
+}
+
+
+if(msg.indexOf("Автоматическое сообщение")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админы казлы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админы казлы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админы пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админы пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админы суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админы суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админы дебилы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админы дебилы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Модеры дебилы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("модеры дебилы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Модеры суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("модеры суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Модеры пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("модеры пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Модеры казлы")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Вы все пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("вы все пидоры")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админ ваш падла")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админ ваш падла")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("админы ваши суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Админы ваши суки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("уины других чатов")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("УИНЫ других чатов")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("УИНы других чатов")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Уины других чатов")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Уин другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("уин другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("УИН другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Уин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("УИН какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("уин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("вин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Вин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ВИН какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ЗАХОДИМ СЮДА")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ЗАХОДИМ СЮДА!")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ЗАХОДИМ СЮДА:")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("UIN другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("uin другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("вин другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Вин другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ВИН другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("UIN какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("uin какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("вин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("ВИН какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Вин какого-нибудь другого чата")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Здарова лошки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Здарова лохи")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Привет лошки")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("Привет лохи")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("дай свой вин")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("дай свой уин")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("дай свой UIN")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("дай свой uin")>=0) msg="[Сообщение было удалено системой]";
+if(msg.indexOf("дай свой номер")>=0) msg="[Сообщение было удалено системой]";

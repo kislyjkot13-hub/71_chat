@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>jImBot properties</comment>
+<entry key="css.a1">#000000</entry>
+<entry key="main.Socks5ProxyUser"></entry>
+<entry key="css.cotegiry">#FFD700</entry>
+<entry key="css.a2">#FFD700</entry>
+<entry key="srv.serviceType0">chat</entry>
+<entry key="icq.md5login">true</entry>
+<entry key="main.Socks5ProxyPort"></entry>
+<entry key="icq.portDefault">5190</entry>
+<entry key="css.h">#000000</entry>
+<entry key="reset.on.off">true</entry>
+<entry key="icq.AUTORETRY_COUNT">5</entry>
+<entry key="http.delay">10</entry>
+<entry key="icq.serverDefault">kicq.ru</entry>
+<entry key="http.timeErrLogin">10</entry>
+<entry key="srv.servicesCount">1</entry>
+<entry key="srv.serviceName0">Test</entry>
+<entry key="main.hoz_uin">111111;222222</entry>
+<entry key="main.Socks5ProxyHost"></entry>
+<entry key="css.burl"></entry>
+<entry key="main.checkNewVer">true</entry>
+<entry key="http.pass">admin</entry>
+<entry key="http.maxErrLogin">3</entry>
+<entry key="http.user">admin</entry>
+<entry key="http.timeBlockLogin">20</entry>
+<entry key="main.autoStart">true</entry>
+<entry key="main.Socks5ProxyPass"></entry>
+<entry key="main.StartHTTP">true</entry>
+</properties>
