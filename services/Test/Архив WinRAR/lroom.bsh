@@ -1,0 +1,60 @@
+import ru.jimbot.modules.AbstractServer;
+import ru.jimbot.util.*;
+import ru.jimbot.modules.chat.*;
+import ru.jimbot.modules.*;
+
+//Установка скрипта как обработчика команды
+if(in.equals("install")){
+   cmd.addCommand("!lroom", new Cmd("!lroom","",39,name));
+   cmd.addCommand("!rooms", new Cmd("!rooms","",39,name));
+   cmd.addCommand("!комнаты", new Cmd("!комнаты","",39,name));
+   out="Ok";
+   return;
+}
+
+// Проверим полномочия
+if(!cmd.isChat(proc,uin)) return;
+
+try{
+   String s = "Список комнат в чате:\n[id] ~ комната\n-------------------------------\n";
+   Set rid = cmd.srv.us.getRooms();
+   int rcount = rid.size();
+    int[] nrooms = new int[rcount];    //массив номеров комнат
+    int[] usrooms = new int[rcount];  //массив количества пользователей в комнатах
+   int j = 0;
+    for(int i:rid){
+       nrooms[j] = i;
+            usrooms[j] = 0;
+            j++;
+    }
+   void swap(int[] arr, int i, int j) {
+        int t = arr[i];
+        arr[i] = arr[j];
+        arr[j] = t;
+    }
+   for(int i = rcount-1 ; i >= 0 ; i--){
+            for(int j = 0 ; j < i ; j++){
+                if( nrooms[j] > nrooms[j+1] )
+                    swap(nrooms, j, j+1);
+            }
+        }
+   Enumeration e = cmd.srv.cq.uq.keys();
+    while(e.hasMoreElements()){
+        String i = e.nextElement();
+        Users us = cmd.srv.us.getUser(i);
+        if(us.state==UserWork.STATE_CHAT){
+            for(j=0; j<rcount;j++)      
+                if (us.room==nrooms[j]){
+                    usrooms[j]++;
+                    break;
+                }   
+        }
+    }
+   for (int i=0;i<rcount;i++){
+            s += "[" + nrooms[i] + "] ~ " + cmd.srv.us.getRoom(nrooms[i]).getName() + " ["+usrooms[i] +" чел.]" + "\n" ;
+        }
+   proc.mq.add(uin,s);
+}catch (Exception ex) {
+    ex.printStackTrace();
+    proc.mq.add(uin,"Ошибка "+ex.getMessage());
+}

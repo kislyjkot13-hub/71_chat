@@ -1,0 +1,98 @@
+import ru.jimbot.modules.AbstractServer; 
+import ru.jimbot.util.*; 
+import ru.jimbot.modules.chat.*; 
+import ru.jimbot.modules.*; 
+
+//Установка скрипта как обработчика команды 
+if(in.equals("install")){ 
+cmd.addCommand("!room", new Cmd("!room","$n $c",39,name)); 
+cmd.addCommand("!комната", new Cmd("!комната","$n $c",39,name)); 
+cmd.addCommand("!к", new Cmd("!к","$n $c",39,name));
+cmd.addCommand("!хата", new Cmd("!хата","$n $c",39,name));  
+cmd.addAuth("room","Переход по комнатам"); 
+out="Ok"; 
+return; 
+} 
+
+// Проверим полномочия 
+if(!cmd.isChat(proc,uin) && !cmd.psp.testAdmin(uin)) return; 
+if(!cmd.auth(proc,uin, "room")) return;; 
+
+try{ 
+String d = "["; 
+String f = " > "; 
+Vector v = cmd.getParser().parseArgs(msg); 
+int i = (Integer)v.get( 0 ); 
+Users uss = cmd.srv.us.getUser( uin ); 
+String pass = (String)v.get( 1 ); 
+if( uss.room == i ) 
+{ 
+proc.mq.add(uin," > Вы уже сидите в этой комнате :-)"); 
+return; 
+} 
+if (!cmd.srv.us.getRoom(i).checkPass(pass) && !cmd.psp.testAdmin(uin)) 
+{ 
+proc.mq.add(uin," > [" + uss.id + "] " + uss.localnick + " Не верный пароль!"); 
+return; 
+} 
+if( ( ( cmd.qauth(proc,uin, "room") && ( !( i == 7 ) && !( i == 9 ) ) && ( ( i == 0 ) || ( i == 1 ) || ( i == 2 ) || ( i == 3 ) || ( i == 4 )|| ( i == 5 ) || ( i == 6 ) || ( i == 8 ) || ( i == 10 ) || ( i == 1000 ) ) ) || ( cmd.qauth( proc, uin, "anyroom" ) ) )) 
+{ 
+cmd.srv.cq.addMsg( f + d + uss.id + "] ~ " + uss.localnick +" ["+uss.group+"] ушел(а) из комнаты [" + uss.room + " ~ " + cmd.srv.us.getRoom(uss.room).getName() + "] в комнату [" + i + " ~ " + cmd.srv.us.getRoom(i).getName() + "]", uin, uss.room); 
+uss.room = i; 
+int a = 0; 
+int a2 = 0; 
+int a3 = 0; 
+Enumeration e = cmd.srv.cq.uq.keys(); 
+while( e.hasMoreElements() ) 
+{ 
+String g = e.nextElement(); 
+Users us = cmd.srv.us.getUser(g); 
+if( us.state == UserWork.STATE_CHAT ) 
+{ 
+if( us.room==777 ){// комната с ограничением 
+a++; 
+} 
+if( us.room==-1 ){// комната с ограничением 
+a2++; 
+} 
+if( us.room==-2 ){// комната с ограничением 
+a3++; 
+} 
+} 
+} 
+if( ( i == 777 ) && ( a > 2 ) ) 
+{ 
+proc.mq.add(uin," > Комната занята! "); 
+proc.mq.add(uin," > В этой комнате не может находится больше 2 человек;-)"); 
+return; 
+} 
+if( ( i == -1 ) && ( a2 > 10 ) ) 
+{ 
+proc.mq.add(uin," > Комната занята иди в другую:-) Чтобы просмотреть доступные комнаты наберите !комнаты"); 
+proc.mq.add(uin," > В этой комнате не может находится больше 10 человек!"); 
+return; 
+} 
+if( ( i == -2 ) && ( a3 > 5 ) ) 
+{ 
+proc.mq.add(uin," > Комната занята иди в другую:-) Чтобы просмотреть доступные комнаты наберите !комнаты"); 
+proc.mq.add(uin," > В этой комнате не может находится больше 10 человек!"); 
+return; 
+} 
+cmd.srv.us.updateUser( uss ); 
+cmd.srv.cq.changeUserRoom( uin, i ); 
+cmd.srv.cq.addMsg( f + " [" + uss.id + "] ~ " + uss.localnick + " ["+uss.group+"] вошел(а) в комнату!:-) ", uin, uss.room ); 
+proc.mq.add( uin," > Вы вошли в комнату [" + i + "] ~ " + cmd.srv.us.getRoom(i).getName() 
++"\nТема: [ " + cmd.srv.us.getRoom(i).getTopic() + " ]\n~~~~~~~~~~~~"); 
+} 
+else if ( (i==-5) || (i==6)) 
+{ 
+proc.mq.add(uin," > Комната [" + i + "] ~ " + cmd.srv.us.getRoom(i).getName() + " закрыта для посещений!"); 
+} 
+else if ((i!=0) && (i!=1) && (i!=2) && (i!=7) && (i!=9)){ 
+proc.mq.add(uin," > Такой комнаты не существует!*PARDON*"); 
+} 
+} 
+catch ( Exception ex ) 
+{ 
+ex.printStackTrace(); 
+}
