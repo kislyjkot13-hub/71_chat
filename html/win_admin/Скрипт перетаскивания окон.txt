@@ -1,0 +1,206 @@
+Плавающие (перетаскиваемые) окна на JQuery.
+
+Для того, чтоб нам такое сделать нам потребуется несколько дополнительных файлов помимо самого ядра
+
+	<script type="text/javascript" src="jquery-1.3.1.js"></script>
+<script type="text/javascript" src="jquery.dimensions.js"></script>
+<script type="text/javascript" src="ui.dialog.js"></script>
+<script type="text/javascript" src="ui.resizable.js"></script>
+<script type="text/javascript" src="ui.mouse.js"></script>
+<script type="text/javascript" src="ui.draggable.js"></script>
+
+
+Скачать всё это можно тут
+Дальше создадим файл с текстом
+
+
+	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="jquery-1.3.1.js"></script>
+<script type="text/javascript" src="jquery.dimensions.js"></script>
+<script type="text/javascript" src="ui.dialog.js"></script>
+<script type="text/javascript" src="ui.resizable.js"></script>
+<script type="text/javascript" src="ui.mouse.js"></script>
+<script type="text/javascript" src="ui.draggable.js"></script>
+</head>
+<body>
+<div id="drag" class="myDialog">
+
+Текст
+
+</div>
+
+<script type="text/javascript">
+$(document).ready(function(){
+  $("#drag").dialog({
+      title: 'Пример диалогового окна',
+      width: 350,
+      height: 200,
+      resizable: true,
+      draggable: true,
+      position: 'center',
+      buttons: {  
+      'Отправить': function() { alert('Вы нажали кнопку \'Отправить\''); },  
+      'Закрыть': function() { $(this).dialog('close'); alert('Вы нажали кнопку \'Закрыть\''); }  
+    }  
+  });
+  // ------- Диалог -------
+});
+</script>
+</body>
+</html>
+
+
+Для придания красивости окнам в <head> допишем стили
+
+	<style type="text/css">
+* {
+    margin:0;
+    padding:0;
+}
+html, body {
+    background-color:#E2F2E2;
+    font-family: "Trebuchet MS", Tahoma, Verdana, Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+}
+.ui-resizable {
+  position: relative;
+  }
+.ui-resizable-handle {
+  position: absolute;
+  display: none;
+  font-size: 0.1px;
+  }
+.ui-resizable .ui-resizable-handle {
+  display: block;
+  }
+body .ui-resizable-disabled .ui-resizable-handle { display: none; } /* use 'body' to make it more specific (css order) */
+body .ui-resizable-autohide .ui-resizable-handle { display: none; } /* use 'body' to make it more specific (css order) */
+
+
+/* Стили диалогового окна */
+
+.myDialog .ui-dialog,
+.myDialog.ui-dialog {
+    background-color: #e6f7d4;
+}
+
+.myDialog .ui-dialog .ui-dialog-titlebar,
+.myDialog.ui-dialog .ui-dialog-titlebar {
+    border-bottom: 1px solid #d8d2aa;
+    background: #ff9900 url('dialog-title.gif') repeat-x;
+    padding: 0px;
+    height: 28px;
+}
+
+.myDialog .ui-dialog.ui-draggable .ui-dialog-titlebar,
+.myDialog.ui-dialog.ui-draggable .ui-dialog-titlebar {
+    cursor: move;
+}
+
+.myDialog .ui-dialog .ui-dialog-titlebar-close,
+.myDialog.ui-dialog .ui-dialog-titlebar-close {
+    width: 16px;
+    height: 16px;
+    background: url('dialog-titlebar-close.png') no-repeat;
+    position:absolute;
+    top: 6px;
+    right: 7px;
+    cursor: default;
+    outline: none;
+}
+
+.myDialog .ui-dialog .ui-dialog-titlebar-close span,
+.myDialog.ui-dialog .ui-dialog-titlebar-close span {
+    display: none;
+}
+
+.myDialog .ui-dialog .ui-dialog-titlebar-close-hover,
+.myDialog.ui-dialog .ui-dialog-titlebar-close-hover {
+    background: url('dialog-titlebar-close-hover.png') no-repeat;
+}
+
+.myDialog .ui-dialog .ui-dialog-title,
+.myDialog.ui-dialog .ui-dialog-title {
+    margin-left: 5px;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    top: 7px;
+    left: 4px;
+}
+
+.myDialog .ui-dialog .ui-dialog-content,
+.myDialog.ui-dialog .ui-dialog-content {
+    margin: 1.2em;
+}
+
+.myDialog .ui-dialog .ui-dialog-buttonpane,
+.myDialog.ui-dialog .ui-dialog-buttonpane {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    width: 100%;
+    text-align: right;
+}
+
+.myDialog .ui-dialog .ui-dialog-buttonpane button,
+.myDialog.ui-dialog .ui-dialog-buttonpane button {
+    margin: 6px;
+}
+
+.myDialog .ui-dialog .ui-resizable-n,
+.myDialog.ui-dialog .ui-resizable-n { cursor: n-resize; height: 6px; width: 100%; top: 0px; left: 0px; background: transparent url('dialog-n.gif') repeat scroll center top; }
+
+.myDialog .ui-dialog .ui-resizable-s,
+.myDialog.ui-dialog .ui-resizable-s { cursor: s-resize; height: 8px; width: 100%; bottom: 0px; left: 0px; background: transparent url('dialog-s.gif') repeat scroll center top; }
+
+.myDialog .ui-dialog .ui-resizable-e,
+.myDialog.ui-dialog .ui-resizable-e { cursor: e-resize; width: 7px; right: 0px; top: 0px; height: 100%; background: transparent url('dialog-e.gif') repeat scroll right center; }
+
+.myDialog .ui-dialog .ui-resizable-w,
+.myDialog.ui-dialog .ui-resizable-w { cursor: w-resize; width: 7px; left: 0px; top: 0px; height: 100%; background: transparent url('dialog-w.gif') repeat scroll right center; }
+
+.myDialog .ui-dialog .ui-resizable-se,
+.myDialog.ui-dialog .ui-resizable-se { cursor: se-resize; width: 9px; height: 9px; right: 0px; bottom: 0px; background: transparent url('dialog-se.gif'); }
+
+.myDialog .ui-dialog .ui-resizable-sw,
+.myDialog.ui-dialog .ui-resizable-sw { cursor: sw-resize; width: 9px; height: 9px; left: 0px; bottom: 0px; background: transparent url('dialog-sw.gif'); }
+
+.myDialog .ui-dialog .ui-resizable-nw,
+.myDialog.ui-dialog .ui-resizable-nw { cursor: nw-resize; width: 9px; height: 29px; left: 0px; top: 0px; background: transparent url('dialog-nw.gif'); }
+
+.myDialog .ui-dialog .ui-resizable-ne,
+.myDialog.ui-dialog .ui-resizable-ne { cursor: ne-resize; width: 9px; height: 29px; right: 0px; top: 0px; background: transparent url('dialog-ne.gif'); }
+
+.myDialog button {
+  font-family: "Trebuchet MS", Tahoma, Verdana, Arial, Helvetica, sans-serif;
+  font-size: 8pt;
+}
+
+</style>
+
+
+А теперь разберём вот это участок
+
+	  $("#drag").dialog({
+      title: 'Пример диалогового окна',
+      width: 350, // устанавливаем ширину окна
+      height: 200, //устанавливаем высоту окна
+      resizable: true, //говорим, что его пользователь может изменять
+      draggable: true, //перетаскиваемое окно или нет
+      position: 'center', //позиционирование
+      buttons: {  //добавляем кнопки на форму
+      'Отправить': function() { alert('Вы нажали кнопку \'Отправить\''); },  
+      'Закрыть': function() { $(this).dialog('close'); alert('Вы нажали кнопку \'Закрыть\''); }  
+    }  
+  });
+
+
+Вот так просто всё настраивается 
+Выносим благодарности)
